@@ -156,62 +156,128 @@ img {
   50% { filter: brightness(1.6); }
 }
 
-/* The one special firefly that triggers the secret */
-.firefly--special {
-  position: relative;
-  bottom: auto;
-  left: auto;
-  display: inline-block;
-  width: 22px;
-  height: 22px;
-  margin-top: 2.5rem;
+/* ---- The ladybug you chase in the secret section ---- */
+.ladybug {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  background: none;
   cursor: pointer;
   pointer-events: auto;
-  background: var(--gold-bright);
-  box-shadow:
-    0 0 14px 3px rgba(228, 198, 137, 0.9),
-    0 0 30px 10px rgba(201, 166, 107, 0.5);
-  opacity: 1;
-  border: none;
-  padding: 0;
-  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  z-index: 4;
+  transform: translate(0, 0) rotate(0deg);
+  transition: transform 1s var(--ease-out), opacity 0.5s ease;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
 }
 
-.firefly--special:focus-visible {
+.ladybug:focus-visible {
   outline: 2px solid var(--gold-bright);
-  outline-offset: 8px;
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+
+.ladybug__body {
+  position: absolute;
+  inset: 0;
+  top: 6px;
+  border-radius: 50% 50% 47% 47%;
+  background:
+    radial-gradient(circle at 30% 42%, #1b1b1b 4.5px, transparent 5.5px),
+    radial-gradient(circle at 70% 40%, #1b1b1b 4.5px, transparent 5.5px),
+    radial-gradient(circle at 33% 72%, #1b1b1b 3.5px, transparent 4.5px),
+    radial-gradient(circle at 67% 70%, #1b1b1b 3.5px, transparent 4.5px),
+    linear-gradient(150deg, #e0483f, #c11f1f);
+  box-shadow:
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    inset 0 3px 4px rgba(255, 255, 255, 0.25),
+    0 0 16px rgba(201, 166, 107, 0.45);
+}
+
+/* Wing split down the middle */
+.ladybug__body::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 2px;
+  height: calc(100% - 7px);
+  transform: translateX(-50%);
+  background: #1b1b1b;
+  border-radius: 2px;
+}
+
+.ladybug__head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 15px;
+  border-radius: 50% 50% 42% 42%;
+  background: radial-gradient(circle at 50% 30%, #2a2a2a, #111);
+  z-index: 2;
+}
+
+/* Antennae with soft gold tips */
+.ladybug__head::before,
+.ladybug__head::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 2px;
+  height: 8px;
+  background: #141414;
+  border-radius: 2px;
+}
+.ladybug__head::before {
+  left: 5px;
+  transform: rotate(-22deg);
+  box-shadow: -1px -3px 0 -0.5px var(--gold-bright);
+}
+.ladybug__head::after {
+  right: 5px;
+  transform: rotate(22deg);
+  box-shadow: 1px -3px 0 -0.5px var(--gold-bright);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .firefly--special {
-    animation: bigPulse 2.6s ease-in-out infinite;
-  }
+  .ladybug__body { animation: bugWobble 0.4s ease-in-out infinite; }
 }
 
-@keyframes bigPulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow:
-      0 0 14px 3px rgba(228, 198, 137, 0.9),
-      0 0 30px 10px rgba(201, 166, 107, 0.5);
-  }
-  50% {
-    transform: scale(1.28);
-    box-shadow:
-      0 0 22px 6px rgba(228, 198, 137, 1),
-      0 0 54px 18px rgba(201, 166, 107, 0.65);
-  }
+@keyframes bugWobble {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
 }
 
-/* Bloom animation when tapped */
-.firefly--special.bloom {
-  animation: none;
-  transform: scale(24);
-  box-shadow:
-    0 0 90px 60px rgba(228, 198, 137, 1),
-    0 0 160px 120px rgba(201, 166, 107, 0.8);
-  transition: transform 0.9s var(--ease-out), box-shadow 0.9s var(--ease-out), opacity 0.6s ease 0.7s;
+.ladybug.caught { opacity: 0; }
+
+/* Gold light that blooms where the ladybug is caught */
+.ladybug-bloom {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 251, 240, 1) 0%,
+    rgba(228, 198, 137, 0.95) 35%,
+    rgba(201, 166, 107, 0) 70%
+  );
+  filter: blur(6px);
   opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ladybug-bloom.go {
+  animation: bloomBurst 1.3s var(--ease-out) forwards;
 }
 
 /* ============================================================

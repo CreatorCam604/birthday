@@ -170,49 +170,89 @@
 
   /* ----------------------------------------------------------
      5. The secret interaction
-     A special, bigger firefly lives in the prompt. Tapping it
-     blooms into gold light and reveals the hidden photo.
+     A little ladybug skitters around the section and darts away
+     when you reach for it. Catch it and it bursts into gold
+     light, revealing the hidden photo.
   ---------------------------------------------------------- */
   function setupSecret() {
+    var section = document.getElementById("secret");
     var prompt = document.getElementById("secretPrompt");
     var reveal = document.getElementById("secretReveal");
-    if (!prompt || !reveal) return;
+    if (!section || !prompt || !reveal) return;
 
-    var special = document.createElement("button");
-    special.className = "firefly firefly--special";
-    special.type = "button";
-    special.setAttribute("aria-label", "Catch the lovebug to reveal a surprise");
-    prompt.appendChild(special);
+    var BUG = 44; // ladybug footprint in px
 
-    var triggered = false;
+    var bug = document.createElement("button");
+    bug.className = "ladybug";
+    bug.type = "button";
+    bug.setAttribute("aria-label", "Catch the lovebug to reveal a surprise");
+    bug.innerHTML =
+      '<span class="ladybug__body"></span><span class="ladybug__head"></span>';
+    section.appendChild(bug);
 
-    function trigger() {
-      if (triggered) return;
-      triggered = true;
+    var caught = false;
+    var curX = 0;
+    var curY = 0;
+    var timer = null;
 
-      if (prefersReducedMotion) {
-        special.style.display = "none";
-        prompt.classList.add("dismissed");
-        showReveal();
-        return;
-      }
+    function bounds() {
+      var pad = 14;
+      return {
+        maxX: Math.max(pad, section.clientWidth - BUG - pad),
+        maxY: Math.max(pad, section.clientHeight - BUG - pad),
+        pad: pad
+      };
+    }
 
-      special.classList.add("bloom");
+    function place(x, y, angleDeg, dur) {
+      curX = x;
+      curY = y;
+      bug.style.transitionDuration = dur + "ms";
+      bug.style.transform =
+        "translate(" + x + "px, " + y + "px) rotate(" + angleDeg + "deg)";
+    }
 
-      window.setTimeout(function () {
-        prompt.classList.add("dismissed");
-      }, 500);
+    function moveTo(x, y) {
+      var dx = x - curX;
+      var dy = y - curY;
+      var dist = Math.hypot(dx, dy) || 1;
+      // Head points up, so face the direction of travel.
+      var angle = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+      var dur = Math.min(1500, Math.max(480, dist / 0.5));
+      place(x, y, angle, dur);
+      return dur;
+    }
 
-      window.setTimeout(function () {
-        special.style.display = "none";
-        showReveal();
-      }, 850);
+    function randomPoint() {
+      var b = bounds();
+      return {
+        x: b.pad + Math.random() * (b.maxX - b.pad),
+        y: b.pad + Math.random() * (b.maxY - b.pad)
+      };
+    }
+
+    function wander() {
+      if (caught) return;
+      var p = randomPoint();
+      var dur = moveTo(p.x, p.y);
+      timer = window.setTimeout(wander, dur + rand(350, 1000));
+    }
+
+    // Dart away when the pointer gets close (the fun of the chase).
+    function evade() {
+      if (caught) return;
+      window.clearTimeout(timer);
+      var b = bounds();
+      // Aim for the opposite side of wherever the bug currently is.
+      var tx = curX < b.maxX / 2 ? rand(b.maxX * 0.55, b.maxX) : rand(b.pad, b.maxX * 0.45);
+      var ty = curY < b.maxY / 2 ? rand(b.maxY * 0.55, b.maxY) : rand(b.pad, b.maxY * 0.45);
+      var dur = moveTo(tx, ty);
+      timer = window.setTimeout(wander, dur + rand(250, 600));
     }
 
     function showReveal() {
       reveal.setAttribute("aria-hidden", "false");
       reveal.classList.add("shown");
-      // Bring the surprise into view gently
       if (!prefersReducedMotion && reveal.scrollIntoView) {
         window.setTimeout(function () {
           reveal.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -220,15 +260,95 @@
       }
     }
 
-    special.addEventListener("click", trigger);
-    special.addEventListener(
-      "touchstart",
-      function (e) {
-        e.preventDefault();
-        trigger();
-      },
-      { passive: false }
-    );
+    function catchBug(e) {
+      if (caught) return;
+      if (e) e.preventDefault();
+      caught = true;
+      window.clearTimeout(timer);
+
+      if (prefersReducedMotion) {
+        bug.style.display = "none";
+        prompt.classList.add("dismissed");
+        showReveal();
+        return;
+      }
+
+      bug.classList.add("caught");
+
+      // Bloom of gold light at the ladybug's centre.
+      var bloom = document.createElement("span");
+      bloom.className = "ladybug-bloom";
+      bloom.style.left = curX + BUG / 2 + "px";
+      bloom.style.top = curY + BUG / 2 + "px";
+      section.appendChild(bloom);
+      requestAnimationFrame(function () {
+        bloom.classList.add("go");
+      });
+
+      window.setTimeout(function () {
+        prompt.classList.add("dismissed");
+      }, 250);
+
+      window.setTimeout(function () {
+        bug.style.display = "none";
+      }, 700);
+
+      window.setTimeout(function () {
+        bloom.remove();
+        showReveal();
+      }, 1150);
+    }
+
+    // Interaction: click / tap catches; hover darts away.
+    bug.addEventListener("click", catchBug);
+    bug.addEventListener("touchstart", catchBug, { passive: false });
+    bug.addEventListener("mouseenter", evade);
+    // Keyboard users: pause the roaming while focused so it can be caught.
+    bug.addEventListener("focus", function () {
+      if (!caught) window.clearTimeout(timer);
+    });
+    bug.addEventListener("blur", function () {
+      if (!caught && !prefersReducedMotion) wander();
+    });
+
+    // Start it near the middle-lower area of the section.
+    function start() {
+      var b = bounds();
+      var x = b.maxX / 2;
+      var y = Math.min(b.maxY, b.maxY * 0.62);
+      place(x, y, 0, 0);
+
+      if (prefersReducedMotion) return; // sits still, still catchable
+      timer = window.setTimeout(wander, 600);
+    }
+
+    // Wait until the section is laid out (and visible) before placing.
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              start();
+              io.disconnect();
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      io.observe(section);
+    } else {
+      start();
+    }
+
+    // Keep the bug inside the section if the viewport changes.
+    window.addEventListener("resize", function () {
+      if (caught) return;
+      var b = bounds();
+      curX = Math.min(curX, b.maxX);
+      curY = Math.min(curY, b.maxY);
+      bug.style.transitionDuration = "0ms";
+      bug.style.transform = "translate(" + curX + "px, " + curY + "px)";
+    });
   }
 
   /* ----------------------------------------------------------
