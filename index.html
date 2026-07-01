@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A birthday gift, made with love." />
+  <title>Happy Birthday, Lovebug</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:ital,wght@0,300;0,400;0,500;1,300&family=Parisienne&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient firefly layer (populated by script.js) -->
+  <div class="fireflies" id="fireflies" aria-hidden="true"></div>
+
+  <main>
+    <!-- ============================================================
+         1. HERO
+    ============================================================ -->
+    <section class="hero section" id="hero">
+      <div class="hero__inner reveal">
+        <p class="hero__eyebrow">happy birthday,</p>
+        <h1 class="hero__name script">Lovebug</h1>
+        <p class="hero__subtitle">my beautiful girl</p>
+      </div>
+      <div class="chevron" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. OPENING LINE
+    ============================================================ -->
+    <section class="opening section" id="opening">
+      <div class="opening__grid">
+        <div class="opening__text reveal">
+          <!-- REPLACE: opening line copy (optional) -->
+          <p class="serif-lg">Every year I get to love you<br />is my favorite one yet. <br /> 25 now and you couldn't be any hotter ;)</p>
+        </div>
+        <figure class="photo-card reveal" data-tilt>
+          <img src="images/photo-01.jpeg" alt="A photo of us" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. GALLERY INTERLUDE
+    ============================================================ -->
+    <section class="gallery section" id="gallery">
+      <div class="gallery__head reveal">
+        <h2 class="serif-md">moments</h2>
+      </div>
+      <div class="gallery__track" role="list">
+        <figure class="gallery__item reveal" role="listitem" tabindex="0">
+          <img src="images/photo-02.jpeg" alt="A moment together" loading="lazy" />
+          <!-- REPLACE: caption -->
+          <figcaption>the day everything felt right</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" role="listitem" tabindex="0">
+          <img src="images/photo-03.jpeg" alt="A moment together" loading="lazy" />
+          <!-- REPLACE: caption -->
+          <figcaption>your laugh, my favorite sound</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" role="listitem" tabindex="0">
+          <img src="images/photo-04.jpeg" alt="A moment together" loading="lazy" />
+          <!-- REPLACE: caption -->
+          <figcaption>somewhere between here and forever</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" role="listitem" tabindex="0">
+          <img src="images/photo-05.jpeg" alt="A moment together" loading="lazy" />
+          <!-- REPLACE: caption -->
+          <figcaption>golden hour, golden you</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" role="listitem" tabindex="0">
+          <img src="images/photo-06.jpeg" alt="A moment together" loading="lazy" />
+          <!-- REPLACE: caption -->
+          <figcaption>and still, my favorite view</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" role="listitem" tabindex="0">
+          <img src="images/photo-07.jpeg" alt="A moment together" loading="lazy" />
+          <!-- REPLACE: caption -->
+          <figcaption>us, exactly as we are</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" role="listitem" tabindex="0">
+          <img src="images/photo-08.jpeg" alt="A moment together" loading="lazy" />
+          <!-- REPLACE: caption -->
+          <figcaption>every one of these, a good day</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" role="listitem" tabindex="0">
+          <img src="images/photo-09.jpeg" alt="A moment together" loading="lazy" />
+          <!-- REPLACE: caption -->
+          <figcaption>a little more of my favorite person</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" role="listitem" tabindex="0">
+          <img src="images/photo-10.jpeg" alt="A moment together" loading="lazy" />
+          <!-- REPLACE: caption -->
+          <figcaption>you, and me, and the in-between</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" role="listitem" tabindex="0">
+          <img src="images/photo-11.jpeg" alt="A moment together" loading="lazy" />
+          <!-- REPLACE: caption -->
+          <figcaption>and so many more to come</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. WHY I LOVE YOU
+    ============================================================ -->
+    <section class="why section" id="why">
+      <div class="why__inner">
+        <h2 class="serif-md why__title reveal">my why</h2>
+        <ul class="why__list">
+          <!-- REPLACE: why-I-love-you lines. Add or remove <li> as you like.
+               Each line reveals on scroll with a gold underline that draws in. -->
+          <li class="why__item reveal"><span>the way you make boring days feel worth it</span></li>
+          <li class="why__item reveal"><span>your kindness, even when no one is watching</span></li>
+          <li class="why__item reveal"><span>how safe the world feels next to you</span></li>
+          <li class="why__item reveal"><span>that you chose me, and keep choosing me</span></li>
+          <!-- REPLACE: add your own real lines above -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. THE LETTER
+    ============================================================ -->
+    <section class="letter section" id="letter">
+      <div class="letter__stage" id="letterStage">
+      <div class="letter__fireflies" id="letterFireflies" aria-hidden="true"></div>
+      <article class="letter__card reveal">
+        <figure class="letter__photo">
+          <img src="images/letter-photo.jpeg" alt="A photo of us" loading="lazy" />
+        </figure>
+        <div class="letter__body">
+          <p class="letter__greeting script">My Lovebug,</p>
+          <!-- ============================================================
+               REPLACE: love letter text.
+               Write your letter here in normal paragraphs.
+               Keep <p> tags around each paragraph for nice spacing.
+          ============================================================ -->
+          <p>My Lovebug,</p>
+          <p>I've been trying to write this for a while now and every version sounds too stiff, so just bare with me as I try.</p>
+          <p>I still think about that first market we went to. I don't even remember what we bought. I just remember watching you get so happy over something small, and feeling like I'd personally won something. I didn't do anything special that day. I just got to be there. And somehow that's the memory that sticks. Not some big grand thing, just you, happy, in a random market, and me standing there thinking, okay, this is it, this is the good stuff.</p>
+          <p>You do this thing where your nose twitches for no reason, like your face just decides to have its own opinion for a second, and I don't think you even know you do it. It's ridiculous and I love it. Your laugh is somehow even more ridiculous, in the best way, like it sneaks up on you before you can stop it. I notice both every time.
+          <p>You're one of the most giving people I've ever met, sometimes to a fault honestly, because you'll pour into everyone else before you even ask what you need. And then on top of that you go and work harder than almost anyone I know, take it all seriously, do it well, and never really stop to give yourself credit for it. So let me do it for you. You're incredible at what you do. I see it even when you don't.</p>
+          <p>Also, and I need this on record, I love you more than you love McDonalds. I know that's a bold claim given the relationship you two have. But I stand by it.</p>
+          <p>Happy birthday, Lovebug. Here's to another year of markets, that laugh, that nose twitch, and me getting to be the guy who's lucky enough to notice all of it.</p>
+          <p>I love you. All of you.</p>
+          <!-- REPLACE: end of love letter text -->
+          <p class="letter__signoff script">
+            <!-- REPLACE: your sign-off / name -->
+            Always yours,
+            Cam
+          </p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. THE SECRET (signature interaction)
+    ============================================================ -->
+    <section class="secret section" id="secret">
+      <div class="secret__prompt reveal" id="secretPrompt">
+        <p class="serif-md">there's one more thing.</p>
+        <p class="secret__hint">catch the lovebug</p>
+        <!-- The big pulsing firefly is injected here by script.js -->
+      </div>
+
+      <div class="secret__reveal" id="secretReveal" aria-hidden="true">
+        <figure class="secret__photo">
+          <img src="images/secret-photo.jpeg" alt="A hidden photo of us" loading="lazy" />
+        </figure>
+        <!-- REPLACE: final secret message (optional) -->
+        <p class="serif-md secret__message"></p> you're my favorite place.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. CLOSING
+    ============================================================ -->
+    <section class="closing section" id="closing">
+      <div class="closing__inner reveal">
+        <p class="hero__eyebrow">happy birthday,</p>
+        <h2 class="hero__name script">Lovebug</h2>
+        <!-- REPLACE: your signed closing line -->
+        <p class="closing__sign">with all my heart, always</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         8. THE GIFT (final tap-to-open animation)
+    ============================================================ -->
+    <section class="finale section" id="finale">
+      <div class="finale__inner reveal">
+        <p class="finale__hint" id="giftHint">one last gift &mdash; tap to open</p>
+
+        <button class="gift" id="giftBox" type="button" aria-label="Tap to open your present">
+          <span class="gift__bloom" aria-hidden="true"></span>
+          <span class="gift__box">
+            <span class="gift__base"><span class="gift__ribbon-v"></span></span>
+            <span class="gift__lid">
+              <span class="gift__ribbon-h"></span>
+              <span class="gift__bow" aria-hidden="true"></span>
+            </span>
+          </span>
+        </button>
+
+        <div class="gift__message" id="giftMessage" aria-hidden="true">
+          <!-- REPLACE: final gift message -->
+          <p class="script gift__title">happy birthday</p>
+          <p class="serif-md gift__line">my whole heart, wrapped up for you.</p>
+          <span class="heart" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
